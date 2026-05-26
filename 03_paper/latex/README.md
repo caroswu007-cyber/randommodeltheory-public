@@ -1,4 +1,4 @@
-# LaTeX build (skeleton v0.1)
+# LaTeX build
 
 ```bash
 cd 03_paper/latex
@@ -8,8 +8,8 @@ pdflatex main
 pdflatex main
 ```
 
-Requires a TeX distribution (MiKTeX / TeX Live). Figures path: `../figures/fig1_gini_histogram.pdf`.
+Requires MiKTeX or TeX Live. Figures: `../figures/fig1_gini_histogram.pdf`.
 
-**Sync rule**: When `../drafts/` or `runs/*_canonical.md` change, update `main.tex` manually until automated export exists.
+When `../drafts/` or `02_code/runs/*_canonical.md` change, update `main.tex` to match.
 
-**JASSS**: Replace `\documentclass{article}` with JASSS template when submitting; migrate ODD to appendix per journal guide.
+For JASSS submission, switch to the journal class file and move the ODD appendix per their author guide.

@@ -1,12 +1,12 @@
-# 随机模型论（RSM）
+# Random Society Model (RSM)
 
-在 Pluchino 等人（2018）的 talent–luck 主体模型上，加了宏观景气/危机切换，以及 **CLC**（反事实运气贡献）指标，用来衡量终态财富与「已记录的幸运加倍」之间的关联。
+Extension of Pluchino et al. (2018) with macro boom/crisis cycles and a **Counterfactual Luck Contribution (CLC)** index. This repository holds the simulator, fixed-parameter experiment reports, and paper drafts.
 
-这里只放**能跑通模拟、能核对数字**的内容。符号和机制以 [`01_theory/变量字典_v0.3.md`](01_theory/变量字典_v0.3.md) 为准。
+Symbols and mechanism defaults: [`01_theory/variable_dictionary_v0.3.md`](01_theory/variable_dictionary_v0.3.md).
 
 ---
 
-## 怎么跑
+## Run the model
 
 ```powershell
 cd 02_code
@@ -16,30 +16,26 @@ python -m venv .venv
 .venv\Scripts\python.exe -m src.run_canonical_experiments
 ```
 
-快速试跑（规模小一些）：
-
-```powershell
-.venv\Scripts\python.exe -m src.run_canonical_experiments --quick
-```
+Faster check: `python -m src.run_canonical_experiments --quick`
 
 ---
 
-## 目录
+## Layout
 
-| 路径 | 说明 |
-|------|------|
-| `01_theory/` | 变量字典 |
-| `02_code/` | Mesa 模拟器与实验脚本 |
-| `03_paper/` | 论文草稿、图、LaTeX（正文为英文） |
-
----
-
-## 数字在哪
-
-固定参数下的结果写在 `02_code/runs/*_canonical.md`。引用统计量请直接打开对应报告，不要只看本页。
+| Path | Contents |
+|------|----------|
+| `01_theory/` | Variable dictionary |
+| `02_code/` | Mesa implementation |
+| `03_paper/` | Draft text, figures, LaTeX |
 
 ---
 
-## 许可
+## Numbers
+
+Use `02_code/runs/*_canonical.md` for cited statistics. Results are from a stylized ABM, not an empirical fit to any country.
+
+---
+
+## License
 
 [MIT](LICENSE)

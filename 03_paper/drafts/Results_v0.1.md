@@ -1,11 +1,10 @@
 # Results (draft v0.1)
 
-**Data lock**: `02_code/runs/*_canonical.md` generated 2026-05-26  
-**Reproduce**: from `02_code/`, `python -m src.run_canonical_experiments`
+*Numbers from `02_code/runs/*_canonical.md` (2026-05-26). Regenerate with `python -m src.run_canonical_experiments` in `02_code/`.*
 
 ---
 
-## 3.1 Baseline replication (Gate 1)
+## 3.1 Baseline replication
 
 We first verify that the minimalist Pluchino-type baseline (no macro, no network) reproduces stylized inequality and weak talent dominance at the top. Across **100 independent runs** with \(N=1000\), \(T=80\), \(\lambda_0=0.05\), and seeds \(0,\ldots,99\):
 
@@ -103,7 +102,7 @@ In the three-arm CLC table, moving from macro-only to macro+network raises mean 
 
 Generated with `02_code/scripts/generate_paper_figures.py` (see `03_paper/figures/README.md`).
 
-- **Fig 1** (`fig1_gini_histogram`): Distribution of Gini across 100 Gate 1 runs; vertical lines at 0.6, 0.85, and sample mean.  
+- **Fig 1** (`fig1_gini_histogram`): Distribution of Gini across 100 baseline runs; vertical lines at 0.6, 0.85, and sample mean.  
 - **Fig 2** (`fig2_clc_by_decile`): Mean CLC v0.1 by wealth decile (1–10), baseline vs macro, exemplar seed 0.  
 - **Fig 3** (`fig3_macro_timeseries`): Macro state code and mean population wealth over time, macro on, seed 0.
 
@@ -113,7 +112,7 @@ Underlying CSVs: `03_paper/figures/data/`.
 
 ## 3.7 Reproducibility statement
 
-Code, parameters (`experiment_config.py`), and locked reports are available at:
+Code, parameters (`experiment_config.py`), and experiment reports are available at:
 
 https://github.com/caroswu007-cyber/randommodeltheory-public
 

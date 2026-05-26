@@ -1,5 +1,5 @@
 """
-Run all canonical experiment reports (Gate 1 + ablations + CLC).
+Run all canonical experiment reports (baseline batch + ablations + CLC).
 
 Usage (from 02_code/):
   .venv\\Scripts\\python.exe -m src.run_canonical_experiments

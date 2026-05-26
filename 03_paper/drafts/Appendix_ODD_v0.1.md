@@ -1,7 +1,7 @@
 # Appendix A — ODD Protocol (draft v0.1)
 
-**Purpose**: JASSS-style Overview, Design concepts, Details for the Random Society Model (RSM).  
-**SSOT**: `01_theory/变量字典_v0.3.md`, `02_code/src/`, `runs/*_canonical.md`  
+**Purpose**: ODD-style overview for the Random Society Model (RSM).  
+**Parameters**: `01_theory/variable_dictionary_v0.3.md`, `02_code/src/`, `runs/*_canonical.md`  
 **Reference**: Grimm et al. (2010) ODD; Pluchino et al. (2018).
 
 ---
@@ -22,7 +22,7 @@
 | System | Macro state \(M(t)\); optional graph \(G(t)\) | Macro / meso |
 | Time | Discrete steps; 1 step = 1 year; horizon \(T_{\max}\) | — |
 
-Default population \(N=1000\), \(T_{\max}=80\) (Gate 1); ablations \(N=500\), \(T_{\max}=60\).
+Default population \(N=1000\), \(T_{\max}=80\) (baseline replication); ablations \(N=500\), \(T_{\max}=60\).
 
 ---
 
@@ -90,7 +90,7 @@ States: NORMAL, TECH_BOOM, SYSTEMIC_CRISIS, RECOVERY. Semi-Markov transition mat
 
 | ID | \(N\) | \(T\) | Runs | Modules |
 |----|------|------|------|---------|
-| Gate 1 | 1000 | 80 | 100 | baseline |
+| Baseline replication | 1000 | 80 | 100 | baseline |
 | Macro ablation | 500 | 60 | 30 paired | off vs macro |
 | Network ablation | 500 | 60 | 30 paired | macro; net off vs on |
 | CLC contrast | 500 | 60 | 30 paired | baseline / macro / macro+net |
@@ -102,8 +102,8 @@ Reproduce: `cd 02_code && python -m src.run_canonical_experiments`
 ## A.9 Verification and validation
 
 - **Verification**: unit tests `tests/test_pluchino_smoke.py`, `tests/test_clc.py`; paired \(t\)-tests in compare scripts.  
-- **Validation (pattern-level)**: Gate 1 mean Gini 0.6118 vs Pluchino-style high inequality; macro increases Gini as hypothesized.  
-- **Not claimed**: country-year Gini fit; Soviet oligarch path (OQ-6); Japan low-growth stationary state.
+- **Validation (pattern-level)**: baseline mean Gini 0.6118 vs Pluchino-style high inequality; macro increases Gini as hypothesized.  
+- **Not claimed**: country-year Gini fit; post-transition oligarch-style paths; Japan low-growth stationary state.
 
 ---
 
@@ -112,4 +112,4 @@ Reproduce: `cd 02_code && python -m src.run_canonical_experiments`
 - Language: Python 3.12  
 - Framework: Mesa 3.5  
 - Repo: https://github.com/caroswu007-cyber/randommodeltheory-public  
-- Authoritative numbers: `02_code/runs/gate1_canonical.md`, `macro_contrast_canonical.md`, `clc_contrast_canonical.md`
+- Reference numbers: `02_code/runs/gate1_canonical.md`, `macro_contrast_canonical.md`, `clc_contrast_canonical.md`

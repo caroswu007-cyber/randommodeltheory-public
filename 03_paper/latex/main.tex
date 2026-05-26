@@ -1,5 +1,5 @@
-% RSM paper — LaTeX skeleton v0.1 (compile with pdflatex + bibtex)
-% Source markdown: ../drafts/*.md — sync numbers with runs/*_canonical.md
+% RSM paper — LaTeX draft (pdflatex + bibtex)
+% Numbers should match 02_code/runs/*_canonical.md
 
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.5cm]{geometry}
@@ -20,7 +20,7 @@
 
 \begin{abstract}
 \noindent
-We extend the talent--luck agent-based model of \citet{pluchino2018talent} with a macroscopic state machine (boom/crisis cycles) and introduce \textbf{Counterfactual Luck Contribution (CLC)}, a reproducible index of how much terminal wealth is associated with recorded lucky multipliers. Using a locked simulation pipeline (100 runs at $N{=}1000$, $T{=}80$), the baseline reproduces high inequality (mean Gini $= 0.612$) and, in 60\% of runs, no significant talent advantage among the wealthiest 1\%. In canonical ablations ($N{=}500$, $T{=}60$, 30 paired seeds), the top 1\% show mean CLC $\approx 0.92$ under baseline parameters. Activating macro states raises mean Gini by $+0.037$ to $+0.044$ and increases population mean CLC by $+0.065$ (paired $p<0.001$). A preferential-attachment network module yields only a $+0.8\%$ Gini increment with macro on. Code and reports are open at \url{https://github.com/caroswu007-cyber/randommodeltheory-public}.
+We extend the talent--luck agent-based model of \citet{pluchino2018talent} with a macroscopic state machine (boom/crisis cycles) and introduce \textbf{Counterfactual Luck Contribution (CLC)}, a reproducible index of how much terminal wealth is associated with recorded lucky multipliers. Using a fixed-parameter pipeline (100 runs at $N{=}1000$, $T{=}80$), the baseline reproduces high inequality (mean Gini $= 0.612$) and, in 60\% of runs, no significant talent advantage among the wealthiest 1\%. In canonical ablations ($N{=}500$, $T{=}60$, 30 paired seeds), the top 1\% show mean CLC $\approx 0.92$ under baseline parameters. Activating macro states raises mean Gini by $+0.037$ to $+0.044$ and increases population mean CLC by $+0.065$ (paired $p<0.001$). A preferential-attachment network module yields only a $+0.8\%$ Gini increment with macro on. Code and reports are open at \url{https://github.com/caroswu007-cyber/randommodeltheory-public}.
 \end{abstract}
 
 \textbf{Keywords:} agent-based model; inequality; luck; talent; counterfactual; Gini
@@ -30,7 +30,7 @@ Societies reward a small elite with disproportionate wealth while cultural narra
 
 \section{Methods}
 \subsection{Baseline model}
-Agents $i=1,\ldots,N$ have fixed talent $T_i \sim \mathcal{N}(0.6, 0.1)|_{[0,1]}$ and wealth $W_i(t)$. Each discrete year: an event occurs with probability $\lambda_i(t)$; if lucky (probability $p_{\text{lucky}}$) and $U<T_i$, $W_i \leftarrow W_i(1+g_L)$; if unlucky, $W_i \leftarrow W_i(1-g_U)$. Defaults: $N{=}1000$, $T{=}80$, $\lambda_0{=}0.05$, $g_L{=}1$, $g_U{=}0.5$, $p_{\text{lucky}}{=}0.5$, $W_i(0){=}10$. Agents activate in random order each step. Formal rules: \texttt{01\_theory/变量字典\_v0.3.md}; implementation: \texttt{pluchino\_baseline.py}.
+Agents $i=1,\ldots,N$ have fixed talent $T_i \sim \mathcal{N}(0.6, 0.1)|_{[0,1]}$ and wealth $W_i(t)$. Each discrete year: an event occurs with probability $\lambda_i(t)$; if lucky (probability $p_{\text{lucky}}$) and $U<T_i$, $W_i \leftarrow W_i(1+g_L)$; if unlucky, $W_i \leftarrow W_i(1-g_U)$. Defaults: $N{=}1000$, $T{=}80$, $\lambda_0{=}0.05$, $g_L{=}1$, $g_U{=}0.5$, $p_{\text{lucky}}{=}0.5$, $W_i(0){=}10$. Agents activate in random order each step. Formal rules: \texttt{01\_theory/variable\_dictionary\_v0.3.md}; implementation: \texttt{pluchino\_baseline.py}.
 
 \subsection{Macro state}
 $M(t) \in \{\textsc{Normal}, \textsc{TechBoom}, \textsc{Crisis}, \textsc{Recovery}\}$ scales $\lambda$ and $p_{\text{lucky}}$ via a semi-Markov transition matrix (\texttt{macro\_state.py}). This stylizes booms (dense events, more lucky draws) and crises (dense events, fewer lucky draws).
@@ -49,7 +49,7 @@ Let $\text{luck\_mult\_product}_i$ be the product of $(1+g_L)$ over successful l
     \toprule
     Experiment & $N$ & $T$ & Runs & Modules \\
     \midrule
-    Gate 1 replication & 1000 & 80 & 100 & baseline \\
+    Baseline replication & 1000 & 80 & 100 & baseline \\
     Macro ablation & 500 & 60 & 30 paired & off vs on \\
     Network ablation & 500 & 60 & 30 paired & macro on; net off vs on \\
   \bottomrule
@@ -58,7 +58,7 @@ Let $\text{luck\_mult\_product}_i$ be the product of $(1+g_L)$ over successful l
 Metrics: Gini of $\{W_i(T)\}$; Welch test (top 1\% talent vs rest); CLC means; paired $t$-tests across seeds. Reproduce: \texttt{python -m src.run\_canonical\_experiments} in \texttt{02\_code/}.
 
 \section{Results}
-\subsection{Gate 1 replication}
+\subsection{Baseline replication}
 Across 100 seeds, mean Gini $= 0.6118$ (std $= 0.0246$); 66\% of runs with Gini $\in [0.6,0.85]$; 60\% with top-1\% talent Welch $p>0.05$; 41\% satisfying both. Mean $p$-value $= 0.181$. The baseline reproduces high inequality and weak talent dominance at the top (Fig.~\ref{fig:gini}).
 
 \subsection{CLC (RQ1)}
@@ -102,7 +102,7 @@ With macro on, network adds $\Delta$Gini $= +0.0048$ (+0.8\%; Table~\ref{tab:net
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\linewidth]{../figures/fig1_gini_histogram.pdf}
-  \caption{Gate 1: Gini distribution over 100 runs ($N{=}1000$, $T{=}80$).}
+  \caption{Baseline replication: Gini distribution over 100 runs ($N{=}1000$, $T{=}80$).}
   \label{fig:gini}
 \end{figure}
 
@@ -121,14 +121,14 @@ With macro on, network adds $\Delta$Gini $= +0.0048$ (+0.8\%; Table~\ref{tab:net
 \end{figure}
 
 \section{Discussion}
-Elite wealth is highly luck-associated in CLC v0.1; macro regimes amplify inequality and population-level luck-dependence (paired $\Delta$CLC(pop) $\approx +0.065$, $p<0.001$). The Top1\%/Pop CLC ratio falls slightly when macro is on (2.54 $\to$ 2.22), suggesting broader luck exposure in volatile regimes. Network effects are small in the canonical preset ($\Delta$Gini $\approx +0.8\%$)---an honest null for preferential-attachment feedback at current parameters. Limitations: multiplicative CLC is not full event resimulation; no empirical calibration; institutional transitions (e.g.\ post-Soviet oligarchization) require macro-dependent inheritance (OQ-6), not yet implemented.
+Elite wealth is highly luck-associated in CLC v0.1; macro regimes amplify inequality and population-level luck-dependence (paired $\Delta$CLC(pop) $\approx +0.065$, $p<0.001$). The Top1\%/Pop CLC ratio falls slightly when macro is on (2.54 $\to$ 2.22), suggesting broader luck exposure in volatile regimes. Network effects are small in the canonical preset ($\Delta$Gini $\approx +0.8\%$)---a weak effect for preferential-attachment feedback at current parameters. Limitations: multiplicative CLC is not full event resimulation; no empirical calibration; institutional transitions with inheritance rules are not yet implemented.
 
 \section{Conclusion}
-We extended a reproducible talent--luck ABM with macro regime switching and CLC v0.1. Three locked findings: (i) baseline high inequality (mean Gini $0.612$) with weak top-1\% talent signal in 60\% of runs; (ii) elite CLC $\approx 0.92$ vs population $\approx 0.36$; (iii) macro on raises Gini and population CLC ($p<0.001$). Next steps: CLC v2 resimulation, Position module (OQ-3), macro-dependent inheritance (OQ-6), and Gate~2 peer pre-review before JASSS submission.
+We extended a reproducible talent--luck ABM with macro regime switching and CLC v0.1. Three main findings: (i) baseline high inequality (mean Gini $0.612$) with weak top-1\% talent signal in 60\% of runs; (ii) elite CLC $\approx 0.92$ vs population $\approx 0.36$; (iii) macro on raises Gini and population CLC ($p<0.001$). Next steps: CLC v2 resimulation, a position or belief module, and macro-dependent inheritance in future versions.
 
 \appendix
 \section{ODD protocol (summary)}
-\textbf{Purpose}: quantify luck-associated wealth and macro amplification. \textbf{Entities}: agents with fixed $T_i$, wealth $W_i$; optional macro $M(t)$ and network. \textbf{Schedule}: random agent order; events with $\lambda_i(t)$; lucky hits if $U<T_i$. \textbf{CLC}: $W_i^{cf}=W_i^{obs}/\text{luck\_mult\_product}_i$. Full ODD: \texttt{03\_paper/drafts/Appendix\_ODD\_v0.1.md}; parameters: \texttt{01\_theory/变量字典\_v0.3.md}. Reproduce: \texttt{python -m src.run\_canonical\_experiments} in \texttt{02\_code/}.
+\textbf{Purpose}: quantify luck-associated wealth and macro amplification. \textbf{Entities}: agents with fixed $T_i$, wealth $W_i$; optional macro $M(t)$ and network. \textbf{Schedule}: random agent order; events with $\lambda_i(t)$; lucky hits if $U<T_i$. \textbf{CLC}: $W_i^{cf}=W_i^{obs}/\text{luck\_mult\_product}_i$. Full ODD: \texttt{03\_paper/drafts/Appendix\_ODD\_v0.1.md}; parameters: \texttt{01\_theory/variable\_dictionary\_v0.3.md}. Reproduce: \texttt{python -m src.run\_canonical\_experiments} in \texttt{02\_code/}.
 
 \section*{Data and Code Availability}
 All code and \texttt{*\_canonical.md} reports: \url{https://github.com/caroswu007-cyber/randommodeltheory-public}. MIT license.

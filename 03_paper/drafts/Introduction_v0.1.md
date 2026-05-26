@@ -1,10 +1,5 @@
 # Introduction (draft v0.1)
 
-**Working title**: How Much of Success Is Luck? A Counterfactual Decomposition in an Agent-Based Model of Talent and Macro Cycles
-
-**Target journal**: JASSS  
-**All empirical claims in Results must match**: `02_code/runs/*_canonical.md` (2026-05-26)
-
 ---
 
 ## 1. Opening
@@ -21,7 +16,7 @@ That result establishes *that* luck matters, but not *how much* of terminal succ
 
 Economists and philosophers have long questioned pure meritocracy. Frank (2016) argues that random advantage compounds through tournament structures and social feedback, while popular accounts (Watts, 2011) stress hindsight bias in explaining success. These perspectives motivate **quantitative** rather than purely rhetorical treatments.
 
-Pluchino et al. (2018) provide the closest ABM precedent: agents with heterogeneous talent experience lucky/unlucky events that multiply wealth; talent gates lucky payoffs. Their model generates high inequality and shows that the most successful agents are typically **not** the most talented. We replicate and extend this framework under documented parameters (Gate 1, Section 3.1) and treat it as the empirical anchor for all extensions.
+Pluchino et al. (2018) provide the closest ABM precedent: agents with heterogeneous talent experience lucky/unlucky events that multiply wealth; talent gates lucky payoffs. Their model generates high inequality and shows that the most successful agents are typically **not** the most talented. We replicate and extend this framework under the baseline preset in Section 3.1 and treat it as the anchor for all extensions.
 
 ### 2.2 Inequality, cumulative advantage, and networks
 
@@ -37,7 +32,7 @@ The design serves a specific theoretical purpose: to ask whether **aggregate reg
 
 ### 2.4 Agent-based methodology and reproducibility
 
-JASSS and related venues increasingly expect ODD-compliant documentation (Grimm et al., 2010) and reproducible code. Railsback and Grimm (2019) and surveys of JASSS practice (e.g., Diener et al., 2020) inform our reporting standards. We use Mesa 3.x for the reference implementation and publish locked `*_canonical.md` reports plus one-command regeneration.
+JASSS and related venues increasingly expect ODD-compliant documentation (Grimm et al., 2010) and reproducible code. Railsback and Grimm (2019) and surveys of JASSS practice (e.g., Diener et al., 2020) inform our reporting standards. We use Mesa 3.x for the reference implementation and publish fixed-parameter `*_canonical.md` reports plus one-command regeneration.
 
 ### 2.5 Counterfactual and attribution methods
 
@@ -55,13 +50,13 @@ Prior ABM work establishes that luck can dominate labels of success (Pluchino et
 
 **RQ2 (Macro–micro).** Does activating macro states that combine technological booms and systemic crises **increase** (a) terminal inequality (Gini) and (b) population- and elite-level CLC relative to a stationary baseline?
 
-**RQ3 (Behavior — future work).** Do agents with high CLC exhibit lower alignment between objective luck and subjective self-attribution? *Not tested in the present draft; requires an explicit belief module (OQ-8 in the project dictionary).*
+**RQ3 (Behavior — future work).** Do agents with high CLC exhibit lower alignment between objective luck and subjective self-attribution? *Not tested in the present draft; requires an explicit belief module.*
 
 ---
 
 ## 4. Contributions (this draft)
 
-1. **Replication package** for Pluchino-style dynamics at \(N=1000\), \(T=80\), with pre-registered Gate 1 criteria (Gini band + top-1% talent test).
+1. **Replication package** for Pluchino-style dynamics at \(N=1000\), \(T=80\), with documented baseline checks (Gini band + top-1% talent test).
 
 2. **CLC v0.1**, a reproducible counterfactual luck metric implemented in open code, with canonical ablation reports.
 
@@ -69,7 +64,7 @@ Prior ABM work establishes that luck can dominate labels of success (Pluchino et
 
 4. **Honest reporting of weak network effects** under the current preferential-attachment + feedback parameterization (+0.8% mean Gini with macro on).
 
-5. **Public repository** with experiment presets, canonical reports, and Cursor/agent governance for continued replication (see `AGENTS.md`).
+5. **Public repository** with experiment presets and canonical reports for replication.
 
 ---
 
@@ -81,4 +76,4 @@ Section 2 (Methods) describes the model, macro module, CLC estimator, and experi
 
 ## 6. Note on scope
 
-This draft **does not** claim cross-country calibration (WID/IGE) or full leave-one-out CLC resimulation. Those are scheduled extensions once Gate 2 peer pre-review is complete. Numbers in the Results section must not be updated without re-running `python -m src.run_canonical_experiments` and editing `runs/*_canonical.md`.
+This draft **does not** claim cross-country calibration (WID/IGE) or full leave-one-out CLC resimulation. Update Results only after re-running `python -m src.run_canonical_experiments` and refreshing `runs/*_canonical.md`.

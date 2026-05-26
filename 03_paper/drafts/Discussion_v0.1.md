@@ -1,12 +1,10 @@
 # Discussion (draft v0.1)
 
-**Locks to**: `Results_v0.1.md` and `02_code/runs/*_canonical.md` (2026-05-26)
-
 ---
 
 ## 4.1 Summary
 
-We extended a widely cited talent–luck ABM (Pluchino et al., 2018) with macro regime switching and a counterfactual luck metric (CLC). Three stylized facts emerge from locked simulations.
+We extended a widely cited talent–luck ABM (Pluchino et al., 2018) with macro regime switching and a counterfactual luck metric (CLC). Three stylized facts emerge from the canonical runs.
 
 First, the baseline replicates high terminal inequality (mean Gini \(\approx 0.61\) over 100 runs) and, in most runs, no statistically detectable talent advantage among the wealthiest 1%. This supports using the model as a transparent sandbox for luck-dominated success.
 
@@ -20,7 +18,7 @@ Network feedback with preferential attachment, as parameterized, adds only about
 
 ## 4.2 Relation to Pluchino (2018) and the meritocracy debate
 
-Pluchino et al. established that microscopic luck events, combined with multiplicative updates filtered by talent, generate macroscopic “unmerited” success. Our Gate 1 batch tightens that claim under documented parameters and pre-registered checks.
+Pluchino et al. established that microscopic luck events, combined with multiplicative updates filtered by talent, generate macroscopic “unmerited” success. Our baseline replication batch checks that claim under the documented \(N=1000\), \(T=80\) preset.
 
 CLC pushes one step further by attaching a **scalar counterfactual** to each trajectory. Critics may argue that multiplicative removal of lucky boosts is not a full causal counterfactual; we agree. Even so, the gap between population and elite CLC is large enough to motivate richer estimators (leave-one-out resimulation, Shapley over events) without abandoning the qualitative point: **in this class of models, being at the top correlates with having accumulated more lucky multipliers along the path**.
 
@@ -34,7 +32,7 @@ The macro module is a stylized stand-in for technological booms, financial crise
 
 An intriguing detail is that the **Top1%/Pop CLC ratio declines slightly** when macro is on (from about 2.54 to 2.22). Macro lifts luck-dependence more broadly, partially closing the gap between elites and the average agent. Interpretationally, this may resemble periods when aggregate turbulence makes “being in the right place at the right time” more common across the distribution, not only for incumbents. We do not over-interpret this without state-resolved CLC time series; it is a hypothesis for the next analysis pass.
 
-For policy discourse, we remain cautious: the model is not calibrated to a country-year panel. Still, the result motivates **time-contingent** views of redistribution and insurance—cohorts entering during volatile macro regimes may face structurally different luck exposure, echoing “green window” narratives in the project’s B1 angle.
+For policy discourse, we remain cautious: the model is not calibrated to a country-year panel. Still, the result motivates **time-contingent** views of redistribution and insurance—cohorts entering during volatile macro regimes may face structurally different luck exposure.
 
 ---
 
@@ -62,24 +60,18 @@ Reporting a **null or weak network result** is scientifically valuable for JASSS
 
 ## 4.6 Empirical calibration and external validity
 
-This draft deliberately stops before matching World Inequality Database moments or intergenerational elasticity. Calibration is scheduled as a separate milestone to avoid overfitting a storytelling model.
+This draft deliberately stops before matching World Inequality Database moments or intergenerational elasticity. Empirical calibration is left to future work to avoid overfitting a stylized model.
 
 When calibration arrives, we expect to tune \(\lambda_0\), macro transition rates, and possibly network parameters—not to erase the role of luck, but to place magnitudes on real-world scales. Until then, all quantitative claims are **in-model** claims.
 
 ---
 
-## 4.7 Reproducibility and open science
+## 4.7 Reproducibility
 
-Agent-based papers face replication friction. We mitigate this by:
-
-- A public monorepo with `experiment_config.py` and `*_canonical.md` reports;
-- One-command regeneration (`run_canonical_experiments`);
-- Documented agent rules (`AGENTS.md`) for continued development.
-
-We encourage reviewers to re-run the canonical pipeline and, if desired, a `--quick` smoke subset before accepting numerical tables.
+Agent-based papers face replication friction. We publish `experiment_config.py`, fixed-parameter `*_canonical.md` reports, and a single command to regenerate them (`run_canonical_experiments`). Reviewers can re-run the full pipeline or use `--quick` for a smaller baseline batch before checking the tables.
 
 ---
 
 ## 4.8 Conclusion (section preview)
 
-The model suggests that **luck’s share of terminal success is large at the top, and macro volatility can widen luck’s role in the population**. Networks, as currently parameterized, are secondary. The next phase is methodological refinement of CLC, selective empirical calibration, and—separately—translation for public communication under the project’s dual-track mandate, without conflating stylized ABM results with normative certainty.
+The model suggests that **luck’s share of terminal success is large at the top, and macro volatility can widen luck’s role in the population**. Networks, as currently parameterized, are secondary. Next steps are methodological refinement of CLC and empirical calibration, without treating stylized ABM results as normative certainty about real societies.

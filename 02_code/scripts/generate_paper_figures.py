@@ -43,7 +43,7 @@ def _ensure_dirs() -> None:
 
 
 def fig1_gini_distribution(n_runs: int) -> None:
-    """Histogram of Gini across Gate 1 runs."""
+    """Histogram of Gini across baseline replication runs."""
     params = gate1_params()
     ginis = []
     for seed in range(n_runs):
@@ -59,7 +59,7 @@ def fig1_gini_distribution(n_runs: int) -> None:
     ax.axvline(ginis_arr.mean(), color="#55A868", linestyle="-", linewidth=2, label=f"Mean = {ginis_arr.mean():.3f}")
     ax.set_xlabel("Gini coefficient (terminal wealth)")
     ax.set_ylabel("Count of runs")
-    ax.set_title(f"Gate 1 replication (N={params.n_agents}, T={params.n_steps}, {n_runs} runs)")
+    ax.set_title(f"Baseline replication (N={params.n_agents}, T={params.n_steps}, {n_runs} runs)")
     ax.legend(fontsize=8)
     fig.tight_layout()
     for ext in ("png", "pdf"):

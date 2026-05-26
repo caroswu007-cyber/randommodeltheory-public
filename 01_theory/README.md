@@ -1,3 +1,3 @@
-# 理论
+# Theory notes
 
-目前公开版本只包含 [`变量字典_v0.3.md`](变量字典_v0.3.md)：符号、参数默认值、机制说明。改代码前建议先翻这一份。
+[`variable_dictionary_v0.3.md`](variable_dictionary_v0.3.md) lists symbols, default parameters, and mechanism definitions used by the code.

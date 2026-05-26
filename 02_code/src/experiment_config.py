@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from src.pluchino_baseline import PluchinoParams
 
 
-# Gate 1 (Pluchino baseline, v0.1 switches off)
+# Baseline replication preset (Pluchino only; macro/network off)
 GATE1_N_AGENTS = 1000
 GATE1_N_STEPS = 80
 GATE1_LAMBDA = 0.05

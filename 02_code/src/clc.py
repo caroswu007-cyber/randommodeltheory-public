@@ -1,15 +1,12 @@
 """
 CLC (Counterfactual Luck Contribution) — v0.1 multiplicative estimator.
 
-Maps to `01_theory/变量字典_v0.3.md` §7.1 (simplified MVP before full leave-one-out resim).
-
 For each agent, track product of lucky wealth multipliers during the run. Counterfactual
 wealth without those lucky boosts: W_cf = W_obs / luck_mult_product. Then:
 
     CLC_i = (W_obs - W_cf) / W_obs  in [0, 1)
 
-This is deterministic, cheap, and reproducible — suitable for Gate 2 exploration before
-full event-resimulation CLC (M5–M6).
+See `01_theory/variable_dictionary_v0.3.md` and paper Appendix for limitations.
 """
 
 from __future__ import annotations

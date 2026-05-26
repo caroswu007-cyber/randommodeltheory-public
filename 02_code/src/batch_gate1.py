@@ -1,7 +1,7 @@
 """
-Gate 1 batch: canonical preset from experiment_config.
+Baseline replication batch (canonical preset from experiment_config).
 
-Maps to `01_theory/变量字典_v0.3.md` §9:
+Checks (see variable_dictionary_v0.3.md):
   - Gini in [0.6, 0.85] (stylized Pluchino band)
   - Top 1% by wealth: mean talent not significantly above rest (Welch t-test p > 0.05 per run)
 
@@ -69,7 +69,7 @@ def analyze_one(seed: int, params: PluchinoParams) -> Gate1RunRecord:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Gate 1 batch (canonical Pluchino baseline)")
+    parser = argparse.ArgumentParser(description="Baseline replication batch (canonical preset)")
     parser.add_argument("--runs", type=int, default=GATE1_RUNS)
     parser.add_argument("--start-seed", type=int, default=GATE1_START_SEED)
     parser.add_argument(
@@ -91,7 +91,7 @@ def main() -> None:
 
     local_now = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M %Z")
     lines = [
-        "# Gate 1 canonical batch report",
+        "# Baseline replication (canonical batch)",
         "",
         f"- **Generated**: {local_now}",
         f"- **Preset**: N={GATE1_N_AGENTS}, T={GATE1_N_STEPS}, λ={params.lambda_event}, "
@@ -99,7 +99,7 @@ def main() -> None:
         "- **Code**: `src/pluchino_baseline.py` (macro=OFF, network=OFF)",
         "- **Reproduce**: `python -m src.batch_gate1` from `02_code/`",
         "",
-        "## Criteria (变量字典 §9)",
+        "## Criteria",
         "",
         "1. Gini ∈ [0.6, 0.85]",
         "2. Top 1% wealth vs rest talent: Welch t-test **p > 0.05**",
@@ -118,7 +118,7 @@ def main() -> None:
         "",
         "## Note",
         "",
-        "This file is the **authoritative** Gate 1 numbers source. Older reports with different "
+        "This file is the reference report for the baseline preset. Older reports with different "
         "`--runs` / `--start-seed` are archival only.",
         "",
     ]

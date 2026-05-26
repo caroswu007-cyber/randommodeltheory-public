@@ -77,7 +77,7 @@ def run_clc_contrast(runs: int = ABLATION_RUNS) -> Path:
             "",
             "- **Top1%/Pop > 1** means wealthiest 1% rely more on recorded lucky multipliers than the average agent.",
             "- Compare arms: macro raises mean population CLC and Gini in this preset.",
-            "- This is **v0.1 CLC**, not full leave-one-out resimulation (planned M5–M6).",
+            "- This is **v0.1 CLC**, not full leave-one-out resimulation.",
             "",
         ]
     )

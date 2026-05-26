@@ -1,5 +1,5 @@
 """
-CLI entry: smoke-test Mesa + Pluchino baseline (W1 task A).
+CLI entry: quick Mesa + Pluchino baseline run.
 
 Usage (from repository `02_code/`):
 

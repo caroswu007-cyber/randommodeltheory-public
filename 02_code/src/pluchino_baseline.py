@@ -1,5 +1,5 @@
 """
-Pluchino et al. (2018) minimal baseline + v0.2 Macro + v0.3 Network extensions — maps to `01_theory/变量字典_v0.3.md` §9.
+Pluchino et al. (2018) minimal baseline with optional macro and network modules.
 
 v0.1: no spatial heterogeneity (global p_lucky=0.5), no macro state, no network.
 """

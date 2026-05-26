@@ -4,7 +4,7 @@ Network module for RSM v0.3.
 Implements preferential attachment (Barabási), homophily, and strong/weak ties.
 Used to amplify cumulative advantage.
 
-This is the theoretical implementation described in 变量字典 v0.3.
+Preferential-attachment network with lucky-neighbor feedback on event rates.
 """
 
 from __future__ import annotations
