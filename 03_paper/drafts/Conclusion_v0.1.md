@@ -18,4 +18,4 @@ We asked how much of simulated success is luck, and whether aggregate macro regi
 
 **Next steps.** (i) CLC v2 via leave-one-out lucky-event resimulation; (ii) macro-dependent inheritance (OQ-6) for institutional transition cases; (iii) Position module (OQ-3) and empirical calibration; (iv) peer pre-review completion for Gate 2 before JASSS submission.
 
-Code, canonical reports, and figures: https://github.com/caroswu007-cyber/randommodeltheory (MIT).
+Code, canonical reports, and figures: https://github.com/caroswu007-cyber/randommodeltheory-public (MIT).

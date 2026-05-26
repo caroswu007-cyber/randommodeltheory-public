@@ -4,7 +4,7 @@
 
 **Authors**: [To be filled]  
 **Category suggestion**: `cs.MA` (Multiagent Systems) or `econ.GN` (General Economics)  
-**Code repository**: https://github.com/caroswu007-cyber/randommodeltheory
+**Code repository**: https://github.com/caroswu007-cyber/randommodeltheory-public
 
 ---
 
@@ -28,7 +28,7 @@ See `../drafts/Abstract_v0.1.md` (paste into arXiv submission form).
 
 All simulation code, parameter presets, and locked numerical reports are available at:
 
-**https://github.com/caroswu007-cyber/randommodeltheory**
+**https://github.com/caroswu007-cyber/randommodeltheory-public**
 
 Reproduce canonical results:
 

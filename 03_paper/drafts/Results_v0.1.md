@@ -115,6 +115,6 @@ Underlying CSVs: `03_paper/figures/data/`.
 
 Code, parameters (`experiment_config.py`), and locked reports are available at:
 
-https://github.com/caroswu007-cyber/randommodeltheory
+https://github.com/caroswu007-cyber/randommodeltheory-public
 
 Commit hash should be cited at submission time. All results in this section were generated with the commands documented in `02_code/runs/README.md`.

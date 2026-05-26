@@ -86,7 +86,7 @@ Parameters fixed in `src/experiment_config.py`.
 ## 2.6 Software and reproducibility
 
 - Python 3.12, Mesa 3.5, NumPy, SciPy, NetworkX.
-- Repository: https://github.com/caroswu007-cyber/randommodeltheory
+- Repository: https://github.com/caroswu007-cyber/randommodeltheory-public
 - Tests: `pytest tests/` from `02_code/`.
 
 ---

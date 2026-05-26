@@ -111,5 +111,5 @@ Reproduce: `cd 02_code && python -m src.run_canonical_experiments`
 
 - Language: Python 3.12  
 - Framework: Mesa 3.5  
-- Repo: https://github.com/caroswu007-cyber/randommodeltheory  
+- Repo: https://github.com/caroswu007-cyber/randommodeltheory-public  
 - Authoritative numbers: `02_code/runs/gate1_canonical.md`, `macro_contrast_canonical.md`, `clc_contrast_canonical.md`
