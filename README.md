@@ -1,53 +1,45 @@
-# Random Society Model (RSM)
+# 随机模型论（RSM）
 
-Agent-based extension of Pluchino et al. (2018) with macro boom/crisis cycles and **Counterfactual Luck Contribution (CLC)**. This repository contains only materials needed to **reproduce simulations and read the paper draft** (MIT license).
+在 Pluchino 等人（2018）的 talent–luck 主体模型上，加了宏观景气/危机切换，以及 **CLC**（反事实运气贡献）指标，用来衡量终态财富与「已记录的幸运加倍」之间的关联。
 
-**Full project workspace** (books, cases, internal gates) is private.
+这里只放**能跑通模拟、能核对数字**的内容。符号和机制以 [`01_theory/变量字典_v0.3.md`](01_theory/变量字典_v0.3.md) 为准。
 
 ---
 
-## Quick start
+## 怎么跑
 
 ```powershell
 cd 02_code
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python.exe -m pytest tests/ -q
-.venv\Scripts\python.exe -m src.run_canonical_experiments --quick
 .venv\Scripts\python.exe -m src.run_canonical_experiments
 ```
 
-Canonical numbers: `02_code/runs/*_canonical.md`.
+快速试跑（规模小一些）：
+
+```powershell
+.venv\Scripts\python.exe -m src.run_canonical_experiments --quick
+```
 
 ---
 
-## Repository layout
+## 目录
 
-| Path | Content |
-|------|---------|
-| [`01_theory/变量字典_v0.3.md`](01_theory/变量字典_v0.3.md) | Symbols and mechanisms (SSOT) |
-| [`02_code/`](02_code/) | Mesa simulator |
-| [`03_paper/`](03_paper/) | Drafts, figures, LaTeX, arXiv pack |
-
----
-
-## Headline results (stylized ABM, not country claims)
-
-- Baseline mean Gini ≈ **0.612** (N=1000, T=80, 100 runs)
-- Top 1% mean CLC (v0.1) ≈ **0.92** (N=500, T=60, 30 paired seeds)
-- Macro ON: ΔGini **+0.037–0.044**, ΔCLC(pop) **+0.065** (paired p<0.001)
-- Network ON (macro on): ΔGini **+0.8%** (weak)
-
-CLC v0.1 is a multiplicative counterfactual estimator, not full path resimulation.
+| 路径 | 说明 |
+|------|------|
+| `01_theory/` | 变量字典 |
+| `02_code/` | Mesa 模拟器与实验脚本 |
+| `03_paper/` | 论文草稿、图、LaTeX（正文为英文） |
 
 ---
 
-## Citation
+## 数字在哪
 
-TBD after publication. Preprint planned (arXiv).
+固定参数下的结果写在 `02_code/runs/*_canonical.md`。引用统计量请直接打开对应报告，不要只看本页。
 
 ---
 
-## License
+## 许可
 
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE)
