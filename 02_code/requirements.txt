@@ -1,0 +1,13 @@
+# RSM — Random Society Model (Python deps)
+# Pin lightly for reproducibility; bump mesa when upgrading across major versions.
+
+mesa>=3.1,<4.0
+numpy>=1.26,<3.0
+networkx>=3.2,<4.0
+scipy>=1.11,<2.0
+
+# Figures / Gate1 stats
+matplotlib>=3.8,<4.0
+
+# Dev (optional)
+pytest>=8.0
