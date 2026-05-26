@@ -1,6 +1,6 @@
 # Macro State contrast (canonical)
 
-**Generated**: 2026-05-26 09:03 中国标准时间
+**Generated**: 2026-05-26 09:03 UTC
 **Preset**: N=500, T=60, seeds `0..29` (**paired**, same seed both arms)
 **Reproduce**: `python -m src.compare_macro`
 

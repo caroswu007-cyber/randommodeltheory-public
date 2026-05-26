@@ -7,7 +7,6 @@ Uses CLC v0.1 multiplicative estimator (see src/clc.py).
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +14,7 @@ from scipy import stats
 
 from src.clc import run_and_clc_stats
 from src.experiment_config import ABLATION_N_AGENTS, ABLATION_N_STEPS, ABLATION_RUNS, ablation_baseline
-from src.report_utils import mean_std
+from src.report_utils import mean_std, report_timestamp
 
 
 def _paired_p(a: list[float], b: list[float]) -> float:
@@ -45,7 +44,7 @@ def run_clc_contrast(runs: int = ABLATION_RUNS) -> Path:
     lines = [
         "# CLC Contrast Report (v0.1 multiplicative estimator)",
         "",
-        f"**Generated**: {datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %Z')}",
+        f"**Generated**: {report_timestamp()}",
         f"**Preset**: N={ABLATION_N_AGENTS}, T={ABLATION_N_STEPS}, seeds `0..{runs - 1}` (paired across arms)",
         f"**Estimator**: `CLC_i = (W_obs - W_obs/luck_mult_product) / W_obs` — see `src/clc.py`",
         "",

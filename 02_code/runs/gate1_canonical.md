@@ -1,6 +1,6 @@
 # Baseline replication (canonical batch)
 
-- **Generated**: 2026-05-26 09:03 中国标准时间
+- **Generated**: 2026-05-26 09:03 UTC
 - **Preset**: N=1000, T=80, λ=0.05, seeds `0` … `99` (100 runs)
 - **Code**: `src/pluchino_baseline.py` (macro=OFF, network=OFF)
 - **Reproduce**: `python -m src.batch_gate1` from `02_code/`

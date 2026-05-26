@@ -15,6 +15,8 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 from datetime import datetime, timezone
+
+from src.report_utils import report_timestamp
 from pathlib import Path
 
 import numpy as np
@@ -89,11 +91,10 @@ def main() -> None:
     pass_t = float(np.mean([r.pass_talent_ns for r in records]))
     pass_both = float(np.mean([r.pass_gini_band and r.pass_talent_ns for r in records]))
 
-    local_now = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M %Z")
     lines = [
         "# Baseline replication (canonical batch)",
         "",
-        f"- **Generated**: {local_now}",
+        f"- **Generated**: {report_timestamp()}",
         f"- **Preset**: N={GATE1_N_AGENTS}, T={GATE1_N_STEPS}, λ={params.lambda_event}, "
         f"seeds `{args.start_seed}` … `{args.start_seed + args.runs - 1}` ({args.runs} runs)",
         "- **Code**: `src/pluchino_baseline.py` (macro=OFF, network=OFF)",

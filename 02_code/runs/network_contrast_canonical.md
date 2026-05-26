@@ -1,6 +1,6 @@
 # Network contrast (canonical)
 
-**Generated**: 2026-05-26 09:04 中国标准时间
+**Generated**: 2026-05-26 09:04 UTC
 **Preset**: N=500, T=60, macro=ON, seeds `0..29` (**paired**)
 **Reproduce**: `python -m src.compare_network`
 **Network params**: `delta_lambda=0.02` (see `src/network.py`)

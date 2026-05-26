@@ -5,12 +5,11 @@ Macro State contrast — canonical ablation preset.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
 from pathlib import Path
 
 from src.experiment_config import ABLATION_N_AGENTS, ABLATION_N_STEPS, ABLATION_RUNS, ablation_baseline
 from src.pluchino_baseline import PluchinoBaselineModel
-from src.report_utils import mean_std
+from src.report_utils import mean_std, report_timestamp
 
 
 def run_contrast(runs: int = ABLATION_RUNS, n_agents: int = ABLATION_N_AGENTS, n_steps: int = ABLATION_N_STEPS) -> None:
@@ -35,7 +34,7 @@ def run_contrast(runs: int = ABLATION_RUNS, n_agents: int = ABLATION_N_AGENTS, n
 
     report = f"""# Macro State contrast (canonical)
 
-**Generated**: {datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %Z')}
+**Generated**: {report_timestamp()}
 **Preset**: N={n_agents}, T={n_steps}, seeds `0..{runs - 1}` (**paired**, same seed both arms)
 **Reproduce**: `python -m src.compare_macro`
 

@@ -1,6 +1,6 @@
 # CLC Contrast Report (v0.1 multiplicative estimator)
 
-**Generated**: 2026-05-26 09:05 中国标准时间
+**Generated**: 2026-05-26 09:05 UTC
 **Preset**: N=500, T=60, seeds `0..29` (paired across arms)
 **Estimator**: `CLC_i = (W_obs - W_obs/luck_mult_product) / W_obs` — see `src/clc.py`
 
