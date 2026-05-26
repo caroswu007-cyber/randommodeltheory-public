@@ -6,7 +6,7 @@
 
 We extended a widely cited talent–luck ABM (Pluchino et al., 2018) with macro regime switching and a counterfactual luck metric (CLC). Three stylized facts emerge from the canonical runs.
 
-First, the baseline replicates high terminal inequality (mean Gini \(\approx 0.61\) over 100 runs) and, in most runs, no statistically detectable talent advantage among the wealthiest 1%. This supports using the model as a transparent sandbox for luck-dominated success.
+First, the Pluchino-type baseline exhibits high terminal inequality (mean Gini \(\approx 0.61\) over 100 runs) and, in most runs, no statistically detectable talent advantage among the wealthiest 1%. This supports using the model as a transparent sandbox for luck-dominated success (qualitative alignment with Pluchino et al., 2018, not a spatial replication).
 
 Second, CLC v0.1 shows that **elite terminal wealth is overwhelmingly associated with recorded lucky multipliers** in this environment: mean CLC among the top 1% is about **0.92** under baseline parameters, compared with **0.36** for the full population—a ratio near **2.5**. The metric is deliberately simple; still, it makes “how much luck” a discussable quantity rather than a metaphor.
 
@@ -18,7 +18,7 @@ Network feedback with preferential attachment, as parameterized, adds only about
 
 ## 4.2 Relation to Pluchino (2018) and the meritocracy debate
 
-Pluchino et al. established that microscopic luck events, combined with multiplicative updates filtered by talent, generate macroscopic “unmerited” success. Our baseline replication batch checks that claim under the documented \(N=1000\), \(T=80\) preset.
+Pluchino et al. established that microscopic luck events, combined with multiplicative updates filtered by talent, generate macroscopic “unmerited” success. Our baseline batch checks that qualitative claim under the documented \(N=1000\), \(T=80\) preset.
 
 CLC pushes one step further by attaching a **scalar counterfactual** to each trajectory. Critics may argue that multiplicative removal of lucky boosts is not a full causal counterfactual; we agree. Even so, the gap between population and elite CLC is large enough to motivate richer estimators (leave-one-out resimulation, Shapley over events) without abandoning the qualitative point: **in this class of models, being at the top correlates with having accumulated more lucky multipliers along the path**.
 

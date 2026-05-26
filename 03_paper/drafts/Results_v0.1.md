@@ -4,9 +4,9 @@
 
 ---
 
-## 3.1 Baseline replication
+## 3.1 Pluchino-type baseline checks
 
-We first verify that the minimalist Pluchino-type baseline (no macro, no network) reproduces stylized inequality and weak talent dominance at the top. Across **100 independent runs** with \(N=1000\), \(T=80\), \(\lambda_0=0.05\), and seeds \(0,\ldots,99\):
+We first verify that the minimalist Pluchino-type baseline (no macro, no network) exhibits stylized inequality and weak talent dominance at the top. Across **100 independent runs** with \(N=1000\), \(T=80\), \(\lambda_0=0.05\), and seeds \(0,\ldots,99\):
 
 | Metric | Value | Source |
 |--------|------:|--------|
@@ -89,7 +89,7 @@ In the three-arm CLC table, moving from macro-only to macro+network raises mean 
 
 | Finding | Supports | Canonical evidence |
 |---------|----------|-------------------|
-| Baseline reproduces high Gini + weak top talent signal | Replication | §3.1 |
+| Baseline shows high Gini + weak top talent signal | Pluchino-type check | §3.1 |
 | Top 1% mean CLC \(\approx 0.92\) | RQ1 | Table 1, baseline arm |
 | Elite CLC \(\gg\) population CLC (ratio \(\approx 2.5\)) | RQ1 | Table 1 |
 | Macro ↑ Gini (+0.037 to +0.044) | RQ2 | §3.3.1 |

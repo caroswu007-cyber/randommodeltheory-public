@@ -6,7 +6,7 @@ numpy>=1.26,<3.0
 networkx>=3.2,<4.0
 scipy>=1.11,<2.0
 
-# Figures / Gate1 stats
+# Figures / baseline batch stats
 matplotlib>=3.8,<4.0
 
 # Dev (optional)

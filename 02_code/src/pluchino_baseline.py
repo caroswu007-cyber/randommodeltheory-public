@@ -68,7 +68,7 @@ class TalentWealthAgent(Agent):
 
 
 class PluchinoBaselineModel(Model):
-    """Gate-1 baseline: reproduce stylized 'talent vs luck' dynamics."""
+    """Pluchino-type baseline: stylized talent--luck dynamics (per-agent events)."""
 
     def __init__(self, params: PluchinoParams | None = None, rng: int | None = None) -> None:
         super().__init__(rng=rng if rng is not None else None)

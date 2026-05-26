@@ -16,7 +16,7 @@ That result establishes *that* luck matters, but not *how much* of terminal succ
 
 Economists and philosophers have long questioned pure meritocracy. Frank (2016) argues that random advantage compounds through tournament structures and social feedback, while popular accounts (Watts, 2011) stress hindsight bias in explaining success. These perspectives motivate **quantitative** rather than purely rhetorical treatments.
 
-Pluchino et al. (2018) provide the closest ABM precedent: agents with heterogeneous talent experience lucky/unlucky events that multiply wealth; talent gates lucky payoffs. Their model generates high inequality and shows that the most successful agents are typically **not** the most talented. We replicate and extend this framework under the baseline preset in Section 3.1 and treat it as the anchor for all extensions.
+Pluchino et al. (2018) provide the closest ABM precedent: agents with heterogeneous talent experience lucky/unlucky events that multiply wealth; talent gates lucky payoffs. Their model generates high inequality and shows that the most successful agents are typically **not** the most talented. We implement a **Pluchino-type** stylized baseline (per-agent event draws, not the original spatial moving-agent setup) under the preset in Section 3.1 and treat it as the anchor for all extensions.
 
 ### 2.2 Inequality, cumulative advantage, and networks
 
@@ -32,7 +32,7 @@ The design serves a specific theoretical purpose: to ask whether **aggregate reg
 
 ### 2.4 Agent-based methodology and reproducibility
 
-JASSS and related venues increasingly expect ODD-compliant documentation (Grimm et al., 2010) and reproducible code. Railsback and Grimm (2019) and surveys of JASSS practice (e.g., Diener et al., 2020) inform our reporting standards. We use Mesa 3.x for the reference implementation and publish fixed-parameter `*_canonical.md` reports plus one-command regeneration.
+JASSS and related venues increasingly expect ODD-compliant documentation (Grimm et al., 2010) and reproducible code. Railsback and Grimm (2019) inform our reporting standards. We use Mesa 3.x for the reference implementation and publish fixed-parameter `*_canonical.md` reports plus one-command regeneration.
 
 ### 2.5 Counterfactual and attribution methods
 
@@ -56,7 +56,7 @@ Prior ABM work establishes that luck can dominate labels of success (Pluchino et
 
 ## 4. Contributions (this draft)
 
-1. **Replication package** for Pluchino-style dynamics at \(N=1000\), \(T=80\), with documented baseline checks (Gini band + top-1% talent test).
+1. **Open package** for Pluchino-type dynamics at \(N=1000\), \(T=80\), with documented baseline checks (Gini band + top-1% talent test).
 
 2. **CLC v0.1**, a reproducible counterfactual luck metric implemented in open code, with canonical ablation reports.
 

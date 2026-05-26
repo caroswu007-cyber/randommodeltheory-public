@@ -14,10 +14,9 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from pathlib import Path
 
 from src.report_utils import report_timestamp
-from pathlib import Path
 
 import numpy as np
 from scipy import stats
